@@ -5,7 +5,10 @@ const jurnal = defineCollection({
   loader: glob({ base: './src/content/jurnal', pattern: '*.md' }),
   schema: z.object({
     judul: z.string().trim().min(1),
-    tanggal: z.string().date(),
+    tanggal: z.union([
+      z.string().date(),
+      z.date().transform((tanggal) => tanggal.toISOString().slice(0, 10)),
+    ]),
     pekan: z.number().int().positive(),
     topik: z.array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)).min(1),
     ringkasan: z.string().trim().min(1),

@@ -1,0 +1,79 @@
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: jurnal
+    label: Jurnal Kegiatan
+    type: collection
+    path: src/content/jurnal
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      primary: judul
+      fields: [judul, tanggal, pekan]
+      sort: [tanggal, pekan, judul]
+      default: { sort: tanggal, order: desc }
+    fields:
+      - { name: judul, label: Judul, type: string, required: true }
+      - { name: tanggal, label: Tanggal kegiatan, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: pekan, label: Minggu ke, type: number, required: true, options: { min: 1, step: 1 } }
+      - name: topik
+        label: Topik
+        type: string
+        list: { min: 1 }
+        required: true
+        pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+        description: 'Gunakan huruf kecil dan tanda hubung, misalnya `rekap-data`.'
+      - { name: ringkasan, label: Ringkasan, type: text, required: true }
+      - { name: body, label: Isi catatan, type: rich-text, required: true }
+      - { name: demo, label: Tandai sebagai entri contoh, type: boolean, default: false }
+
+  - name: beranda
+    label: Beranda
+    type: file
+    path: src/data/beranda.json
+    operations: false
+    fields:
+      - { name: namaBlog, label: Nama blog, type: string, required: true }
+      - { name: pengantar, label: Pengantar blog, type: text, required: true }
+      - { name: foto, label: Foto sampul, type: image, required: true }
+      - { name: altFoto, label: Teks alternatif foto sampul, type: string, required: true }
+
+  - name: profil
+    label: Tentang Saya
+    type: file
+    path: src/data/profil.json
+    operations: false
+    fields:
+      - { name: nama, label: Nama, type: string }
+      - { name: nim, label: NIM, type: string }
+      - { name: prodi, label: Prodi, type: string }
+      - { name: jurusan, label: Jurusan, type: string }
+      - { name: fakultas, label: Fakultas, type: string }
+      - { name: periodeMagang, label: Periode Magang, type: string }
+      - { name: pengantar, label: Perkenalan singkat, type: text, required: true }
+      - { name: subjudul, label: Judul deskripsi, type: string, required: true }
+      - { name: paragraf, label: Deskripsi, type: text, list: { min: 1 }, required: true }
+      - { name: foto, label: Foto profil, type: image }
+      - { name: altFoto, label: Teks alternatif foto profil, type: string }
+
+  - name: magang
+    label: Tentang Magang
+    type: file
+    path: src/data/magang.json
+    operations: false
+    fields:
+      - { name: namaTempat, label: Nama Tempat, type: string }
+      - { name: alamat, label: Alamat, type: text }
+      - { name: pengantar, label: Pengantar, type: text, required: true }
+      - { name: subjudul, label: Judul deskripsi, type: string, required: true }
+      - { name: paragraf, label: Deskripsi kegiatan, type: text, list: { min: 1 }, required: true }
+      - { name: foto, label: Foto tempat magang, type: image }
+      - { name: altFoto, label: Teks alternatif foto tempat magang, type: string }

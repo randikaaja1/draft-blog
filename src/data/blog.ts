@@ -1,5 +1,8 @@
-export const namaBlog = 'Jurnal Magang';
-export const pengantar = 'Catatan magang tentang pengarsipan, rekap data, dan pekerjaan administrasi sehari-hari.';
+import beranda from './beranda.json';
+import dataProfil from './profil.json';
+import dataMagang from './magang.json';
+
+export const { namaBlog, pengantar } = beranda;
 
 export const navigasi = [
   { label: 'Beranda', href: '/' },
@@ -9,8 +12,8 @@ export const navigasi = [
 ];
 
 export const sampul: Foto = {
-  src: '/images/sampul.jpg',
-  alt: 'Tangan menulis di buku catatan di antara lembar grafik dan laptop.',
+  src: beranda.foto,
+  alt: beranda.altFoto,
   width: 1600,
   height: 1060,
 };
@@ -29,40 +32,50 @@ export type HalamanTentang = {
   data: { label: string; nilai: string }[];
 };
 
+type IsiTentang = Pick<HalamanTentang, 'pengantar' | 'subjudul' | 'paragraf'> & {
+  foto?: string | null;
+  altFoto?: string | null;
+};
+
+const profil: IsiTentang & Partial<Record<'nama' | 'nim' | 'prodi' | 'jurusan' | 'fakultas' | 'periodeMagang', string>> = dataProfil;
+const tempat: IsiTentang & Partial<Record<'namaTempat' | 'alamat', string>> = dataMagang;
+
+function fotoTentang({ foto, altFoto }: IsiTentang, altBawaan: string): Foto | undefined {
+  if (!foto) return;
+
+  return { src: foto, alt: altFoto || altBawaan, width: 720, height: 450 };
+}
+
 export const penulis: HalamanTentang = {
   judul: 'Tentang Saya',
-  pengantar: 'Saya menyiapkan jurnal ini untuk mendokumentasikan pekerjaan dan pelajaran selama magang.',
-  subjudul: 'Tentang jurnal ini',
-  paragraf: [
-    'Saya ingin mencatat proses yang mudah terlupa setelah tugas selesai: bagaimana dokumen diterima, apa yang perlu diperiksa, dan bagaimana hasil kerja bisa dipakai kembali.',
-    'Setiap tulisan mencakup kegiatan dan pelajaran dari satu hari kerja. Arsipnya bisa dibaca menurut urutan minggu atau dipilih berdasarkan topik.',
-  ],
+  pengantar: profil.pengantar,
+  subjudul: profil.subjudul,
+  paragraf: profil.paragraf,
+  foto: fotoTentang(profil, 'Foto profil'),
   ilustrasi: '/images/ilustrasi-profil.svg',
   keteranganFoto: 'Foto profil belum ditambahkan',
   judulData: 'Data penulis',
   data: [
-    { label: 'Nama', nilai: '' },
-    { label: 'NIM', nilai: '' },
-    { label: 'Prodi', nilai: '' },
-    { label: 'Jurusan', nilai: '' },
-    { label: 'Fakultas', nilai: '' },
-    { label: 'Periode Magang', nilai: '' },
+    { label: 'Nama', nilai: profil.nama ?? '' },
+    { label: 'NIM', nilai: profil.nim ?? '' },
+    { label: 'Prodi', nilai: profil.prodi ?? '' },
+    { label: 'Jurusan', nilai: profil.jurusan ?? '' },
+    { label: 'Fakultas', nilai: profil.fakultas ?? '' },
+    { label: 'Periode Magang', nilai: profil.periodeMagang ?? '' },
   ],
 };
 
 export const magang: HalamanTentang = {
   judul: 'Tentang Magang',
-  pengantar: 'Halaman ini mengenalkan tempat magang dan lingkup kegiatan yang dicatat di jurnal.',
-  subjudul: 'Gambaran kegiatan',
-  paragraf: [
-    'Catatan contoh di blog ini menggambarkan tiga pekerjaan administrasi: memberi nama dan menyimpan berkas, mencocokkan bukti transaksi dengan rekap, serta menyiapkan catatan serah terima pekerjaan.',
-    'Tautan topik di tiap catatan membantu pembaca menemukan tugas serupa dari minggu yang berbeda.',
-  ],
+  pengantar: tempat.pengantar,
+  subjudul: tempat.subjudul,
+  paragraf: tempat.paragraf,
+  foto: fotoTentang(tempat, 'Foto tempat magang'),
   ilustrasi: '/images/ilustrasi-tempat.svg',
   keteranganFoto: 'Foto tempat magang belum ditambahkan',
   judulData: 'Data tempat magang',
   data: [
-    { label: 'Nama Tempat', nilai: '' },
-    { label: 'Alamat', nilai: '' },
+    { label: 'Nama Tempat', nilai: tempat.namaTempat ?? '' },
+    { label: 'Alamat', nilai: tempat.alamat ?? '' },
   ],
 };

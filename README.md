@@ -17,8 +17,12 @@ Alamat publik: `https://randikaaja1.github.io/draft-blog/`. Jika nama repositori
 
 ## Mengisi blog
 
-- **Nama blog, pengantar, dan profil:** edit `src/data/blog.ts`. Isi kolom `nilai` pada data penulis dan tempat magang, lalu sesuaikan deskripsinya.
-- **Foto:** simpan foto di `public/images/`. Untuk profil dan tempat magang, tambahkan `foto` ke `penulis` atau `magang` dengan format `{ src: '/images/nama-foto.jpg', alt: 'Deskripsi foto', width: 1200, height: 750 }`. Untuk mengganti sampul, ubah `sampul`.
+Masuk ke [Pages CMS](https://app.pagescms.org/) dengan GitHub, lalu pilih repositori `randikaaja1/draft-blog` dan branch `main`. Menu **Beranda**, **Tentang Saya**, **Jurnal Kegiatan**, dan **Tentang Magang** berasal dari `.pages.yml`. Setelah perubahan disimpan, GitHub Actions akan menerbitkan ulang situs.
+
+Untuk mengedit langsung di repositori:
+
+- **Nama blog, pengantar, dan profil:** edit `src/data/beranda.json`, `src/data/profil.json`, dan `src/data/magang.json`.
+- **Foto:** simpan foto di `public/images/`. Isi `foto` pada berkas JSON halaman dengan jalur seperti `/images/nama-foto.jpg` dan isi `altFoto` dengan deskripsi foto.
 - **Jurnal:** tambah satu berkas Markdown di `src/content/jurnal/` untuk tiap kegiatan. Nama berkas menjadi alamat catatan. Kutip `tanggal` dengan format `YYYY-MM-DD`. Gunakan `pekan` berupa angka, dan tulis topik dengan huruf kecil dan tanda hubung, misalnya `administrasi-keuangan`. Lima berkas awal bertanda `demo: true` adalah entri contoh yang bisa diganti.
 
 ```markdown
