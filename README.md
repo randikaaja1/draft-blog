@@ -19,7 +19,7 @@ Alamat publik: `https://randikaaja1.github.io/draft-blog/`. Jika nama repositori
 
 Masuk ke [Pages CMS](https://app.pagescms.org/) dengan GitHub, lalu pilih repositori `randikaaja1/draft-blog` dan branch `main`. Menu **Beranda**, **Tentang Saya**, **Jurnal Kegiatan**, dan **Tentang Magang** berasal dari `.pages.yml`. Setelah perubahan disimpan, GitHub Actions akan menerbitkan ulang situs.
 
-Di menu **Beranda**, pilih **Favicon** untuk mengganti ikon tab browser dan isi **Isi Beranda** untuk menambahkan konten di bawah pengantar.
+Di menu **Beranda**, pilih **Favicon** untuk mengganti ikon tab browser dan isi **Isi Beranda** untuk menambahkan konten di bagian terpisah di bawah kartu sampul.
 
 Untuk mengedit langsung di repositori:
 

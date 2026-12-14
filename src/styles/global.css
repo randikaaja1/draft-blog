@@ -162,9 +162,9 @@ main:focus { outline: none; }
 .pengantar .lead { margin-block-start: clamp(.85rem, 2.1vw, 1.8rem); }
 
 .isi-beranda {
-  grid-column: 1 / -1;
-  margin-block-start: .5rem;
-  max-width: 60ch;
+  margin-block-start: clamp(2.5rem, 6vw, 6rem);
+  margin-inline: auto;
+  max-width: 67ch;
   overflow-wrap: anywhere;
 }
 

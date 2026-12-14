@@ -53,7 +53,7 @@ content:
       - name: body
         label: Isi Beranda
         type: rich-text
-        description: Tampil di bawah pengantar jika diisi.
+        description: Tampil di bagian terpisah di bawah kartu sampul jika diisi.
 
   - name: profil
     label: Tentang Saya

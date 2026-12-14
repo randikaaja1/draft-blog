@@ -23,13 +23,13 @@ const adaIsiBeranda = rawContent().trim().length > 0;
           <p class="lead" data-muncul>{pengantar}</p>
         </div>
         <a class="tombol" href={tautanArsip} data-muncul>Buka jurnal <Panah /></a>
-        {adaIsiBeranda && (
-          <div class="isi-beranda prosa" data-muncul>
-            <IsiBeranda />
-          </div>
-        )}
       </div>
     </div>
+    {adaIsiBeranda && (
+      <section class="isi-beranda prosa" aria-label="Isi Beranda">
+        <IsiBeranda />
+      </section>
+    )}
     <section class="terbaru" aria-labelledby="judul-terbaru">
       <div class="terbaru-teks">
         <h2 id="judul-terbaru" data-muncul>Jurnal terbaru</h2>
