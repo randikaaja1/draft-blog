@@ -169,7 +169,6 @@ main:focus { outline: none; }
 }
 
 .isi-beranda-teks {
-  margin-inline: auto;
   max-width: 67ch;
   overflow-wrap: anywhere;
 }
