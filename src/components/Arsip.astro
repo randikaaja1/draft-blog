@@ -1,0 +1,54 @@
+---
+import KartuJurnal from './KartuJurnal.astro';
+import TataLetak from '../layouts/TataLetak.astro';
+import { cocokDenganFilter, indeksJurnal, tautanFilter } from '../lib/jurnal';
+import type { Catatan, Filter } from '../lib/jurnal';
+
+interface Props {
+  jurnal: Catatan[];
+  aktif?: Filter;
+}
+
+const { jurnal, aktif } = Astro.props;
+const indeks = indeksJurnal(jurnal);
+const tampil = aktif ? jurnal.filter((catatan) => cocokDenganFilter(catatan, aktif)) : jurnal;
+const kelompok = [
+  { label: 'Minggu', filters: indeks.pekan },
+  { label: 'Topik', filters: indeks.topik },
+];
+---
+<TataLetak judul={aktif ? `${aktif.label} – Jurnal Kegiatan` : 'Jurnal Kegiatan'}>
+  <div class="bingkai arsip">
+    <div class="arsip-pengantar">
+      <div>
+        <h1 class="judul-halaman" data-muncul>Jurnal Kegiatan</h1>
+        <p class="lead" data-muncul>Catatan kegiatan magang, dari tanggal kegiatan terbaru ke terlama.</p>
+      </div>
+      <nav class="indeks" aria-label="Saring jurnal">
+        <a href="/jurnal/" class="semua" aria-current={!aktif ? 'page' : undefined} data-muncul>Semua jurnal</a>
+        {kelompok.filter(({ filters }) => filters.length).map(({ label, filters }) => (
+          <div class="filter" data-muncul>
+            <span class="label-filter">{label}</span>
+            <ul aria-label={label}>
+              {filters.map((filter) => (
+                <li>
+                  <a href={tautanFilter(filter)}
+                    aria-current={aktif && filter.jenis === aktif.jenis && filter.nilai === aktif.nilai
+                      ? 'page' : undefined}>{filter.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <p class="hasil" data-muncul>{aktif ? `${aktif.label} · ` : ''}{tampil.length} catatan</p>
+    {tampil.length ? (
+      <ol class="daftar-jurnal" aria-label="Daftar catatan dari terbaru ke terlama">
+        {tampil.map((catatan) => <li><KartuJurnal {catatan} /></li>)}
+      </ol>
+    ) : (
+      <p class="lead">Belum ada catatan jurnal.</p>
+    )}
+  </div>
+</TataLetak>

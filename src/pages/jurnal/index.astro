@@ -1,0 +1,7 @@
+---
+import Arsip from '../../components/Arsip.astro';
+import { ambilJurnal } from '../../lib/jurnal';
+
+const jurnal = await ambilJurnal();
+---
+<Arsip {jurnal} />

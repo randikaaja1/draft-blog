@@ -1,0 +1,81 @@
+---
+import { namaBlog, navigasi, pengantar } from '../data/blog';
+import '../styles/global.css';
+
+interface Props {
+  judul?: string;
+  deskripsi?: string;
+}
+
+const { judul, deskripsi = pengantar } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={deskripsi} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{judul ? `${judul} | ${namaBlog}` : namaBlog}</title>
+  </head>
+  <body>
+    <a class="lewati" href="#konten">Lewati ke isi</a>
+    <header class="kepala">
+      <div class="bingkai kepala-dalam">
+        <a href="/" class="merek" data-muncul>
+          <img src="/favicon.svg" width="42" height="42" alt="" />
+          <span>{namaBlog}</span>
+        </a>
+        <nav aria-label="Navigasi utama">
+          <ul class="menu">
+            {navigasi.map(({ label, href }) => (
+              <li>
+                <a href={href} data-muncul aria-current={path === href ? 'page' :
+                  href === '/jurnal/' && path.startsWith(href) ? 'location' : undefined}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="konten" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="kaki">
+      <div class="bingkai">
+        <div class="kaki-kolom">
+          <div>
+            <p class="kaki-judul" data-muncul>Magang Manajemen</p>
+            <p class="kaki-keterangan" data-muncul>Jurusan Manajemen</p>
+            <p class="kaki-keterangan" data-muncul>Fakultas Ekonomi</p>
+          </div>
+          <nav class="kaki-tautan" aria-label="Navigasi kaki halaman">
+            <a href="/jurnal/" data-muncul>Arsip jurnal</a>
+            <a href="/tentang-saya/" data-muncul>Tentang Saya</a>
+            <a href="/tentang-magang/" data-muncul>Tentang Magang</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      const arriving = entries.filter(({ isIntersecting }) => isIntersecting);
+
+      arriving.forEach(({ target }, index) => {
+        observer.unobserve(target);
+        if (target instanceof HTMLElement) {
+          target.style.setProperty('--jeda-muncul', `${(index % 3) * 65}ms`);
+          target.classList.add('muncul');
+        }
+      });
+    }, { threshold: .08 });
+
+    document.querySelectorAll('[data-muncul]').forEach((element) => observer.observe(element));
+  }
+</script>

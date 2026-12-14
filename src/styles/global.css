@@ -1,0 +1,460 @@
+@font-face {
+  font-family: Erode;
+  src: url('/fonts/erode-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Erode;
+  src: url('/fonts/erode-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Erode;
+  src: url('/fonts/erode-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --kertas: #f4f6ff;
+  --lembar: #e4eaff;
+  --cobalt: #0034eb;
+  --tinta: #111b44;
+  --sekunder: #414e7e;
+  --garis: #9ba8d0;
+  --putih: #fff;
+  --kuning: #e9e34a;
+  --bingkai: min(100% - 2 * var(--margin), 78rem);
+  --margin: clamp(1rem, 4vw, 4rem);
+  --kecil: .9375rem;
+  --badan: clamp(1.125rem, 1.04rem + .32vw, 1.25rem);
+  --lead: clamp(1.25rem, 1.06rem + .73vw, 1.625rem);
+  --judul: clamp(2rem, 1.45rem + 2.1vw, 3.5rem);
+  --utama: clamp(2.6rem, 1.3rem + 5.4vw, 6.4rem);
+  --ruang-bagian: clamp(4rem, 9vw, 8.5rem);
+  --pad-kartu: clamp(1.35rem, 3.65vw, 3.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 400 var(--badan)/1.52 Erode, Georgia, serif;
+  color: var(--tinta);
+  background: var(--kertas);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+
+h1, h2, h3 {
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--utama); }
+h2, h3 { font-size: var(--judul); }
+a { color: inherit; text-underline-offset: .24em; }
+img { display: block; max-width: 100%; }
+::selection { color: var(--tinta); background: var(--kuning); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: .25rem; }
+main:focus { outline: none; }
+
+.bingkai {
+  width: var(--bingkai);
+  margin-inline: auto;
+}
+
+.lead {
+  font-size: var(--lead);
+  line-height: 1.32;
+  max-width: 45ch;
+  text-wrap: pretty;
+}
+
+.judul-halaman + .lead { margin-block-start: 1.3rem; }
+.panah { flex: none; }
+
+.lewati {
+  position: absolute;
+  inset: .75rem auto auto .75rem;
+  z-index: 1;
+  padding: .65rem 1rem;
+  background: var(--kuning);
+  clip-path: inset(50%);
+}
+
+.lewati:focus { clip-path: none; }
+
+.kepala-dalam {
+  min-height: 5.35rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+
+.merek {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  font-weight: 600;
+  font-size: var(--lead);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(.72rem, 2vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a, .indeks a, .kaki-tautan a, .tautan-aksi, .tombol {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  text-decoration: none;
+}
+
+.menu a[aria-current],
+.indeks a[aria-current] {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-decoration-thickness: .105em;
+}
+
+.beranda { padding-block-start: .65rem; }
+.blok-beranda { background: var(--cobalt); color: var(--putih); }
+
+.sampul {
+  position: relative;
+  height: clamp(13rem, 25vw, 24rem);
+  background: var(--tinta);
+  overflow: hidden;
+}
+
+.sampul img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 69%;
+  filter: saturate(.73);
+}
+
+.pengantar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1rem 3rem;
+  padding: clamp(1.6rem, 3.05vw, 2.85rem) var(--pad-kartu);
+}
+
+.pengantar .lead { margin-block-start: clamp(.85rem, 2.1vw, 1.8rem); }
+
+.tombol {
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: .85rem 1.3rem;
+  background: var(--kuning);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.tombol:focus-visible { outline-color: var(--putih); }
+
+.terbaru {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1rem, 4.5vw, 4rem);
+  margin-block: var(--ruang-bagian);
+}
+
+.terbaru-teks p {
+  margin-block-start: .8rem;
+  max-width: 28ch;
+}
+
+.kartu-jurnal {
+  padding: var(--pad-kartu);
+  background: var(--lembar);
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  gap: .2rem 1.1rem;
+  flex-wrap: wrap;
+  margin-block-start: .65rem;
+  font-size: var(--kecil);
+  color: var(--sekunder);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta > :not(:first-child)::before {
+  content: '·';
+  margin-inline-end: .75rem;
+}
+
+.kartu-jurnal h2 a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  text-decoration: none;
+}
+
+.kartu-jurnal h2 .panah { color: var(--cobalt); align-self: center; }
+
+.ringkasan {
+  margin-block-start: .85rem;
+  max-width: 53ch;
+}
+
+.tautan-aksi {
+  gap: .65rem;
+  width: fit-content;
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+.kartu-jurnal .tautan-aksi { margin-block-start: .9rem; }
+
+.arsip, .tentang, .catatan { padding-block: clamp(2.3rem, 6vw, 5.5rem) var(--ruang-bagian); }
+
+.arsip-pengantar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: start;
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.indeks {
+  padding: clamp(.85rem, 2.65vw, 2.2rem);
+  background: var(--lembar);
+}
+
+.indeks .semua { font-weight: 600; }
+
+.filter {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: .5rem;
+  align-items: baseline;
+}
+
+.label-filter { font-weight: 600; }
+
+.filter ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hasil {
+  margin-block: clamp(2rem, 5vw, 4.5rem) 1.2rem;
+  color: var(--sekunder);
+  font-variant-numeric: tabular-nums;
+}
+
+.daftar-jurnal {
+  display: grid;
+  gap: clamp(1rem, 2.6vw, 2.1rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.daftar-jurnal > li { width: 75%; }
+.daftar-jurnal > li:nth-child(even) { margin-inline-start: auto; }
+.daftar-jurnal > li:nth-child(even) .kartu-jurnal { background: var(--putih); }
+
+.tentang {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: 2rem clamp(1.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.tentang-deskripsi { margin-block: clamp(1.6rem, 4vw, 3rem) 1rem; }
+.tentang-deskripsi p { max-width: 55ch; margin-block-start: .85rem; }
+.tentang-data { min-width: 0; }
+
+.foto-tentang img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.foto-tentang figcaption {
+  background: var(--lembar);
+  padding: .65rem 1rem;
+  font-size: var(--kecil);
+  color: var(--sekunder);
+}
+
+.kotak-data {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--putih);
+  text-align: left;
+}
+
+.kotak-data caption {
+  padding: .66rem 1rem;
+  background: var(--cobalt);
+  color: var(--putih);
+  font-weight: 600;
+  text-align: left;
+}
+
+.kotak-data th, .kotak-data td {
+  padding: .55rem 1rem;
+  border: 1px solid var(--garis);
+  overflow-wrap: anywhere;
+}
+
+.kotak-data th { width: 44%; font-weight: 600; }
+
+.catatan-pengantar {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(0, .85fr);
+  gap: 1.5rem clamp(1.6rem, 3vw, 3rem);
+  align-items: center;
+  padding: var(--pad-kartu);
+  background: var(--cobalt);
+  color: var(--putih);
+}
+
+.catatan-pengantar .judul-halaman { text-wrap: balance; }
+
+.rincian {
+  display: grid;
+  gap: .8rem;
+  padding: clamp(1rem, 2.6vw, 2rem);
+  background: var(--lembar);
+  color: var(--tinta);
+}
+
+.rincian dt { font-size: var(--kecil); color: var(--sekunder); }
+.rincian dd { font-weight: 600; }
+.rincian a { color: var(--cobalt); }
+.topik-catatan { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+.catatan-teks {
+  max-width: 67ch;
+  margin-inline: auto;
+  margin-block-start: clamp(1.5rem, 5vw, 4.25rem);
+}
+
+.catatan-teks .kembali { margin-block-start: 1.5rem; }
+.prosa p { margin-block: .85rem; }
+.prosa :is(h2, h3):not(:first-child) { margin-block-start: 1.8rem; }
+.prosa img { height: auto; }
+.prosa pre { overflow-x: auto; }
+
+.kaki {
+  background: var(--tinta);
+  color: var(--putih);
+  padding-block: clamp(2rem, 5vw, 4rem) 1.55rem;
+}
+
+.kaki-kolom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 2rem;
+}
+
+.kaki-judul { font-size: var(--lead); font-weight: 600; }
+.kaki-keterangan { color: var(--lembar); }
+.kaki-tautan { display: flex; flex-wrap: wrap; gap: 0 1.45rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.merek, .menu a, .tombol, .kartu-jurnal h2 a, .indeks a, .tautan-aksi, .kaki-tautan a):hover {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .muncul {
+    animation: masuk-halaman 460ms cubic-bezier(.2,.65,.3,1) var(--jeda-muncul, 0ms) backwards;
+  }
+
+  .sampul::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: var(--tinta);
+    pointer-events: none;
+    animation: buka-sampul 880ms cubic-bezier(.2,.65,.3,1) both;
+  }
+
+  .sampul img { animation: diamkan-sampul 1.4s cubic-bezier(.2,.65,.3,1) both; }
+}
+
+@keyframes masuk-halaman {
+  from { opacity: .7; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes buka-sampul {
+  from { transform: translateY(0); }
+  to { transform: translateY(-101%); }
+}
+
+@keyframes diamkan-sampul {
+  from { transform: scale(1.075); }
+  to { transform: scale(1); }
+}
+
+@media (max-width: 53rem) {
+  .daftar-jurnal > li { width: 85%; }
+  .arsip-pengantar, .catatan-pengantar { grid-template-columns: 1fr; }
+  .rincian { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 43rem) {
+  .kepala-dalam {
+    min-height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: .85rem .4rem;
+    gap: .3rem;
+  }
+
+  .merek { justify-self: start; }
+  .merek img { width: 36px; height: 36px; }
+  .menu { font-size: var(--kecil); justify-content: space-between; column-gap: .3rem; }
+  .beranda { padding-block-start: .4rem; }
+  .sampul { height: clamp(11rem, 51vw, 17rem); }
+  .sampul img { object-position: 57% 53%; }
+  .pengantar { grid-template-columns: 1fr; padding: 1.5rem var(--pad-kartu); }
+  .pengantar .tombol { margin-block-start: .45rem; }
+  .terbaru, .tentang, .kaki-kolom { grid-template-columns: 1fr; }
+  .terbaru-teks p { max-width: none; }
+  .daftar-jurnal > li { width: 100%; }
+  .rincian { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rincian > :last-child { grid-column: 1 / -1; }
+  .kaki-tautan { justify-content: space-between; column-gap: .7rem; }
+}
+
+@media (max-width: 22rem) {
+  .menu {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+}

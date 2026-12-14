@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content';
+import Panah from '../../components/Panah.astro';
+import TataLetak from '../../layouts/TataLetak.astro';
+import { ambilJurnal, filterPekan, filterTopik, tampilkanTanggal, tautanFilter } from '../../lib/jurnal';
+
+export async function getStaticPaths() {
+  return (await ambilJurnal()).map((catatan) => ({
+    params: { judul: catatan.id },
+    props: { catatan },
+  }));
+}
+
+const { catatan } = Astro.props;
+const { judul, ringkasan, tanggal, pekan, topik } = catatan.data;
+const { Content } = await render(catatan);
+const pekanAktif = filterPekan(pekan);
+---
+<TataLetak {judul} deskripsi={ringkasan}>
+  <article class="bingkai catatan">
+    <div class="catatan-pengantar">
+      <div>
+        <h1 class="judul-halaman" data-muncul>{judul}</h1>
+        <p class="lead" data-muncul>{ringkasan}</p>
+      </div>
+      <dl class="rincian">
+        <div data-muncul>
+          <dt>Tanggal kegiatan</dt>
+          <dd><time datetime={tanggal}>{tampilkanTanggal(tanggal)}</time></dd>
+        </div>
+        <div data-muncul>
+          <dt>Minggu</dt>
+          <dd><a href={tautanFilter(pekanAktif)}>{pekanAktif.label}</a></dd>
+        </div>
+        <div data-muncul>
+          <dt>Topik</dt>
+          <dd class="topik-catatan">
+            {topik.map(filterTopik).map((item) => <a href={tautanFilter(item)}>{item.label}</a>)}
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <div class="catatan-teks">
+      <div class="prosa" data-muncul>
+        <h2>Isi catatan</h2>
+        <Content />
+      </div>
+      <a href="/jurnal/" class="tautan-aksi kembali" data-muncul><Panah arah="kiri" /> Kembali ke arsip</a>
+    </div>
+  </article>
+</TataLetak>

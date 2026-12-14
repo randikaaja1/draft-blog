@@ -1,0 +1,16 @@
+---
+import Arsip from '../../../components/Arsip.astro';
+import { ambilJurnal, indeksJurnal } from '../../../lib/jurnal';
+
+export async function getStaticPaths() {
+  const jurnal = await ambilJurnal();
+  const { pekan, topik } = indeksJurnal(jurnal);
+  return [...pekan, ...topik].map((aktif) => ({
+    params: { jenis: aktif.jenis, nilai: aktif.nilai },
+    props: { jurnal, aktif },
+  }));
+}
+
+const { jurnal, aktif } = Astro.props;
+---
+<Arsip {jurnal} {aktif} />

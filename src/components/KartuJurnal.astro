@@ -1,0 +1,30 @@
+---
+import Panah from './Panah.astro';
+import { filterPekan, tampilkanTanggal, tautanCatatan } from '../lib/jurnal';
+import type { Catatan } from '../lib/jurnal';
+
+interface Props {
+  catatan: Catatan;
+  unggulan?: boolean;
+}
+
+const { catatan, unggulan = false } = Astro.props;
+const { judul, tanggal, pekan, ringkasan, demo } = catatan.data;
+const href = tautanCatatan(catatan.id);
+---
+<article class:list={['kartu-jurnal', { unggulan }]} data-kartu>
+  {unggulan ? (
+    <h3 data-muncul>{judul}</h3>
+  ) : (
+    <h2 data-muncul><a href={href}><span>{judul}</span><Panah /></a></h2>
+  )}
+  <p class="meta" data-muncul>
+    <time datetime={tanggal}>{tampilkanTanggal(tanggal)}</time>
+    <span>{filterPekan(pekan).label}</span>
+    {unggulan && demo && <span>Entri contoh</span>}
+  </p>
+  <p class="ringkasan" data-muncul>{ringkasan}</p>
+  {unggulan && (
+    <a class="tautan-aksi" href={href} data-muncul>Baca selengkapnya <Panah /></a>
+  )}
+</article>
