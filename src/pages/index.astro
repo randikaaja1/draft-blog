@@ -3,6 +3,7 @@ import KartuJurnal from '../components/KartuJurnal.astro';
 import Panah from '../components/Panah.astro';
 import { namaBlog, pengantar, sampul } from '../data/blog';
 import TataLetak from '../layouts/TataLetak.astro';
+import { jalurBlog, tautanArsip } from '../lib/jalur';
 import { ambilJurnal } from '../lib/jurnal';
 
 const [terbaru] = await ambilJurnal();
@@ -11,7 +12,7 @@ const [terbaru] = await ambilJurnal();
   <div class="bingkai beranda">
     <div class="blok-beranda">
       <div class="sampul">
-        <img src={sampul.src} alt={sampul.alt} width={sampul.width} height={sampul.height}
+        <img src={jalurBlog(sampul.src)} alt={sampul.alt} width={sampul.width} height={sampul.height}
           fetchpriority="high" />
       </div>
       <div class="pengantar">
@@ -19,7 +20,7 @@ const [terbaru] = await ambilJurnal();
           <h1 data-muncul>{namaBlog}</h1>
           <p class="lead" data-muncul>{pengantar}</p>
         </div>
-        <a class="tombol" href="/jurnal/" data-muncul>Buka jurnal <Panah /></a>
+        <a class="tombol" href={tautanArsip} data-muncul>Buka jurnal <Panah /></a>
       </div>
     </div>
     <section class="terbaru" aria-labelledby="judul-terbaru">

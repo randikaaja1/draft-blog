@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import { tautanArsip } from './jalur';
 
 export type Catatan = CollectionEntry<'jurnal'>;
 export type Filter = { jenis: 'pekan' | 'topik'; nilai: string; label: string };
@@ -10,8 +11,8 @@ const tanggalIndonesia = new Intl.DateTimeFormat('id-ID', {
 });
 
 export const tampilkanTanggal = (tanggal: string) => tanggalIndonesia.format(new Date(tanggal));
-export const tautanCatatan = (id: string) => `/jurnal/${id}/`;
-export const tautanFilter = ({ jenis, nilai }: Filter) => `/jurnal/${jenis}/${nilai}/`;
+export const tautanCatatan = (id: string) => `${tautanArsip}${id}/`;
+export const tautanFilter = ({ jenis, nilai }: Filter) => `${tautanArsip}${jenis}/${nilai}/`;
 export const filterPekan = (pekan: number): Filter => ({
   jenis: 'pekan',
   nilai: String(pekan),

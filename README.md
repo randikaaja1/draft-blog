@@ -7,7 +7,13 @@ npm install
 npm run dev
 ```
 
-Untuk melihat hasil build, jalankan `npm run build` lalu `npm run preview`. Berkas yang siap diunggah ke hosting statis ada di `dist/`.
+Saat mengembangkan situs, buka `http://localhost:4321/draft-blog/`. Untuk melihat hasil build, jalankan `npm run build` lalu `npm run preview` dan buka jalur `/draft-blog/` pada alamat yang ditampilkan.
+
+## Terbitkan di GitHub Pages
+
+Di **Settings → Pages**, pilih **GitHub Actions** sebagai **Source**. Push perubahan ke `main` untuk menjalankan workflow **Terbitkan blog ke GitHub Pages**. Workflow juga bisa dijalankan dari tab **Actions**. Hasil build di `dist/` diunggah otomatis dan tidak perlu di-commit.
+
+Alamat publik: `https://randikaaja1.github.io/draft-blog/`. Jika nama repositori berubah, sesuaikan `base` di `astro.config.mjs`.
 
 ## Mengisi blog
 

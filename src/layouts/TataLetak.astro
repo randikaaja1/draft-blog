@@ -1,5 +1,6 @@
 ---
 import { namaBlog, navigasi, pengantar } from '../data/blog';
+import { jalurBlog, tautanArsip } from '../lib/jalur';
 import '../styles/global.css';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 
 const { judul, deskripsi = pengantar } = Astro.props;
 const path = Astro.url.pathname;
+const ikon = jalurBlog('/favicon.svg');
 ---
 <!doctype html>
 <html lang="id">
@@ -16,25 +18,28 @@ const path = Astro.url.pathname;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={deskripsi} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={ikon} />
     <title>{judul ? `${judul} | ${namaBlog}` : namaBlog}</title>
   </head>
   <body>
     <a class="lewati" href="#konten">Lewati ke isi</a>
     <header class="kepala">
       <div class="bingkai kepala-dalam">
-        <a href="/" class="merek" data-muncul>
-          <img src="/favicon.svg" width="42" height="42" alt="" />
+        <a href={jalurBlog('/')} class="merek" data-muncul>
+          <img src={ikon} width="42" height="42" alt="" />
           <span>{namaBlog}</span>
         </a>
         <nav aria-label="Navigasi utama">
           <ul class="menu">
-            {navigasi.map(({ label, href }) => (
-              <li>
-                <a href={href} data-muncul aria-current={path === href ? 'page' :
-                  href === '/jurnal/' && path.startsWith(href) ? 'location' : undefined}>{label}</a>
-              </li>
-            ))}
+            {navigasi.map(({ label, href }) => {
+              const tujuan = jalurBlog(href);
+              const halamanAktif = path === tujuan ? 'page' :
+                tujuan === tautanArsip && path.startsWith(tujuan) ? 'location' : undefined;
+
+              return (
+                <li><a href={tujuan} data-muncul aria-current={halamanAktif}>{label}</a></li>
+              );
+            })}
           </ul>
         </nav>
       </div>
@@ -51,9 +56,9 @@ const path = Astro.url.pathname;
             <p class="kaki-keterangan" data-muncul>Fakultas Ekonomi</p>
           </div>
           <nav class="kaki-tautan" aria-label="Navigasi kaki halaman">
-            <a href="/jurnal/" data-muncul>Arsip jurnal</a>
-            <a href="/tentang-saya/" data-muncul>Tentang Saya</a>
-            <a href="/tentang-magang/" data-muncul>Tentang Magang</a>
+            <a href={tautanArsip} data-muncul>Arsip jurnal</a>
+            <a href={jalurBlog('/tentang-saya/')} data-muncul>Tentang Saya</a>
+            <a href={jalurBlog('/tentang-magang/')} data-muncul>Tentang Magang</a>
           </nav>
         </div>
       </div>

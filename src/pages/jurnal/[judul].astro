@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Panah from '../../components/Panah.astro';
 import TataLetak from '../../layouts/TataLetak.astro';
+import { tautanArsip } from '../../lib/jalur';
 import { ambilJurnal, filterPekan, filterTopik, tampilkanTanggal, tautanFilter } from '../../lib/jurnal';
 
 export async function getStaticPaths() {
@@ -45,7 +46,7 @@ const pekanAktif = filterPekan(pekan);
         <h2>Isi catatan</h2>
         <Content />
       </div>
-      <a href="/jurnal/" class="tautan-aksi kembali" data-muncul><Panah arah="kiri" /> Kembali ke arsip</a>
+      <a href={tautanArsip} class="tautan-aksi kembali" data-muncul><Panah arah="kiri" /> Kembali ke arsip</a>
     </div>
   </article>
 </TataLetak>

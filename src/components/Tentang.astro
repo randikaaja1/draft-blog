@@ -2,6 +2,7 @@
 import Panah from './Panah.astro';
 import TataLetak from '../layouts/TataLetak.astro';
 import type { HalamanTentang } from '../data/blog';
+import { jalurBlog, tautanArsip } from '../lib/jalur';
 
 const { konten } = Astro.props as { konten: HalamanTentang };
 const { judul, pengantar, subjudul, paragraf, foto, ilustrasi, keteranganFoto, judulData, data } = konten;
@@ -15,15 +16,15 @@ const { judul, pengantar, subjudul, paragraf, foto, ilustrasi, keteranganFoto, j
         <h2 data-muncul>{subjudul}</h2>
         {paragraf.map((teks) => <p data-muncul>{teks}</p>)}
       </div>
-      <a class="tautan-aksi" href="/jurnal/" data-muncul>Buka jurnal <Panah /></a>
+      <a class="tautan-aksi" href={tautanArsip} data-muncul>Buka jurnal <Panah /></a>
     </div>
     <div class="tentang-data">
       <figure class="foto-tentang" data-muncul>
         {foto ? (
-          <img src={foto.src} alt={foto.alt} width={foto.width} height={foto.height} />
+          <img src={jalurBlog(foto.src)} alt={foto.alt} width={foto.width} height={foto.height} />
         ) : (
           <>
-            <img src={ilustrasi} alt="" width="720" height="450" />
+            <img src={jalurBlog(ilustrasi)} alt="" width="720" height="450" />
             <figcaption>{keteranganFoto}</figcaption>
           </>
         )}

@@ -1,6 +1,7 @@
 ---
 import KartuJurnal from './KartuJurnal.astro';
 import TataLetak from '../layouts/TataLetak.astro';
+import { tautanArsip } from '../lib/jalur';
 import { cocokDenganFilter, indeksJurnal, tautanFilter } from '../lib/jurnal';
 import type { Catatan, Filter } from '../lib/jurnal';
 
@@ -25,7 +26,7 @@ const kelompok = [
         <p class="lead" data-muncul>Catatan kegiatan magang, dari tanggal kegiatan terbaru ke terlama.</p>
       </div>
       <nav class="indeks" aria-label="Saring jurnal">
-        <a href="/jurnal/" class="semua" aria-current={!aktif ? 'page' : undefined} data-muncul>Semua jurnal</a>
+        <a href={tautanArsip} class="semua" aria-current={!aktif ? 'page' : undefined} data-muncul>Semua jurnal</a>
         {kelompok.filter(({ filters }) => filters.length).map(({ label, filters }) => (
           <div class="filter" data-muncul>
             <span class="label-filter">{label}</span>
