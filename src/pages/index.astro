@@ -1,12 +1,14 @@
 ---
 import KartuJurnal from '../components/KartuJurnal.astro';
 import Panah from '../components/Panah.astro';
+import { Content as IsiBeranda, rawContent } from '../data/beranda.md';
 import { namaBlog, pengantar, sampul } from '../data/blog';
 import TataLetak from '../layouts/TataLetak.astro';
 import { jalurBlog, tautanArsip } from '../lib/jalur';
 import { ambilJurnal } from '../lib/jurnal';
 
 const [terbaru] = await ambilJurnal();
+const adaIsiBeranda = rawContent().trim().length > 0;
 ---
 <TataLetak>
   <div class="bingkai beranda">
@@ -21,6 +23,11 @@ const [terbaru] = await ambilJurnal();
           <p class="lead" data-muncul>{pengantar}</p>
         </div>
         <a class="tombol" href={tautanArsip} data-muncul>Buka jurnal <Panah /></a>
+        {adaIsiBeranda && (
+          <div class="isi-beranda prosa" data-muncul>
+            <IsiBeranda />
+          </div>
+        )}
       </div>
     </div>
     <section class="terbaru" aria-labelledby="judul-terbaru">

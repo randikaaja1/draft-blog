@@ -2,10 +2,12 @@ import { defineConfig } from 'astro/config';
 
 const base = '/draft-blog';
 
-function jalurMediaMarkdown() {
+function jalurMarkdown() {
   return function kunjungi(node) {
-    // Pages CMS menyimpan media Markdown dengan jalur /images/.
-    if (node.url?.startsWith('/images/')) node.url = `${base}${node.url}`;
+    const url = node.url;
+    if (url?.startsWith('/') && !url.startsWith('//') && url !== base && !url.startsWith(`${base}/`)) {
+      node.url = `${base}${url}`;
+    }
     node.children?.forEach(kunjungi);
   };
 }
@@ -15,6 +17,6 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   markdown: {
-    remarkPlugins: [jalurMediaMarkdown],
+    remarkPlugins: [jalurMarkdown],
   },
 });

@@ -1,8 +1,17 @@
-import beranda from './beranda.json';
+import { frontmatter } from './beranda.md';
 import dataProfil from './profil.json';
 import dataMagang from './magang.json';
 
+const beranda = frontmatter as {
+  namaBlog: string;
+  pengantar: string;
+  foto: string;
+  altFoto: string;
+  favicon?: string;
+};
+
 export const { namaBlog, pengantar } = beranda;
+export const favicon = beranda.favicon || '/favicon.svg';
 
 export const navigasi = [
   { label: 'Beranda', href: '/' },

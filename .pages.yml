@@ -38,13 +38,22 @@ content:
   - name: beranda
     label: Beranda
     type: file
-    path: src/data/beranda.json
+    path: src/data/beranda.md
+    format: yaml-frontmatter
     operations: false
     fields:
       - { name: namaBlog, label: Nama blog, type: string, required: true }
       - { name: pengantar, label: Pengantar blog, type: text, required: true }
       - { name: foto, label: Foto sampul, type: image, required: true }
-      - { name: altFoto, label: Teks alternatif foto sampul, type: string, required: true }
+      - name: favicon
+        label: Favicon
+        type: image
+        description: Ikon di tab browser. Kosongkan untuk memakai ikon bawaan.
+        options: { extensions: [png, svg, ico] }
+      - name: body
+        label: Isi Beranda
+        type: rich-text
+        description: Tampil di bawah pengantar jika diisi.
 
   - name: profil
     label: Tentang Saya

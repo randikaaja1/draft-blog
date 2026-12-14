@@ -153,13 +153,20 @@ main:focus { outline: none; }
 
 .pengantar {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 1rem 3rem;
   padding: clamp(1.6rem, 3.05vw, 2.85rem) var(--pad-kartu);
 }
 
 .pengantar .lead { margin-block-start: clamp(.85rem, 2.1vw, 1.8rem); }
+
+.isi-beranda {
+  grid-column: 1 / -1;
+  margin-block-start: .5rem;
+  max-width: 60ch;
+  overflow-wrap: anywhere;
+}
 
 .tombol {
   justify-content: space-between;
@@ -442,7 +449,7 @@ main:focus { outline: none; }
   .beranda { padding-block-start: .4rem; }
   .sampul { height: clamp(11rem, 51vw, 17rem); }
   .sampul img { object-position: 57% 53%; }
-  .pengantar { grid-template-columns: 1fr; padding: 1.5rem var(--pad-kartu); }
+  .pengantar { grid-template-columns: minmax(0, 1fr); padding: 1.5rem var(--pad-kartu); }
   .pengantar .tombol { margin-block-start: .45rem; }
   .terbaru, .tentang, .kaki-kolom { grid-template-columns: 1fr; }
   .terbaru-teks p { max-width: none; }

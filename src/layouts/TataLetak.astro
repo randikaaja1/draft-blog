@@ -1,5 +1,5 @@
 ---
-import { namaBlog, navigasi, pengantar } from '../data/blog';
+import { favicon, namaBlog, navigasi, pengantar } from '../data/blog';
 import { jalurBlog, tautanArsip } from '../lib/jalur';
 import '../styles/global.css';
 
@@ -10,7 +10,7 @@ interface Props {
 
 const { judul, deskripsi = pengantar } = Astro.props;
 const path = Astro.url.pathname;
-const ikon = jalurBlog('/favicon.svg');
+const logo = jalurBlog('/favicon.svg');
 ---
 <!doctype html>
 <html lang="id">
@@ -18,7 +18,7 @@ const ikon = jalurBlog('/favicon.svg');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={deskripsi} />
-    <link rel="icon" type="image/svg+xml" href={ikon} />
+    <link rel="icon" href={jalurBlog(favicon)} />
     <title>{judul ? `${judul} | ${namaBlog}` : namaBlog}</title>
   </head>
   <body>
@@ -26,7 +26,7 @@ const ikon = jalurBlog('/favicon.svg');
     <header class="kepala">
       <div class="bingkai kepala-dalam">
         <a href={jalurBlog('/')} class="merek" data-muncul>
-          <img src={ikon} width="42" height="42" alt="" />
+          <img src={logo} width="42" height="42" alt="" />
           <span>{namaBlog}</span>
         </a>
         <nav aria-label="Navigasi utama">
