@@ -26,8 +26,10 @@ const adaIsiBeranda = rawContent().trim().length > 0;
       </div>
     </div>
     {adaIsiBeranda && (
-      <section class="isi-beranda prosa" aria-label="Isi Beranda">
-        <IsiBeranda />
+      <section class="isi-beranda" aria-label="Isi Beranda">
+        <div class="isi-beranda-teks prosa">
+          <IsiBeranda />
+        </div>
       </section>
     )}
     <section class="terbaru" aria-labelledby="judul-terbaru">

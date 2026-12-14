@@ -22,6 +22,7 @@
 :root {
   --kertas: #f4f6ff;
   --lembar: #e4eaff;
+  --abu-kartu: #e5e7eb;
   --cobalt: #0034eb;
   --tinta: #111b44;
   --sekunder: #414e7e;
@@ -163,10 +164,18 @@ main:focus { outline: none; }
 
 .isi-beranda {
   margin-block-start: clamp(2.5rem, 6vw, 6rem);
+  padding: var(--pad-kartu);
+  background: var(--abu-kartu);
+}
+
+.isi-beranda-teks {
   margin-inline: auto;
   max-width: 67ch;
   overflow-wrap: anywhere;
 }
+
+.isi-beranda-teks > :first-child { margin-block-start: 0; }
+.isi-beranda-teks > :last-child { margin-block-end: 0; }
 
 .tombol {
   justify-content: space-between;
